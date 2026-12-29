@@ -21,8 +21,9 @@ CREATE TABLE ("To-do" TITLE, "Done" CHECKBOX, "Do on" DATE,
 
 -- Calendar
 CREATE TABLE ("Event" TITLE, "When" DATE,
-  "Area" SELECT('Study':blue, 'Personal':orange),
-  "Type" SELECT('Exam':red, 'OSCE':purple, 'TBL':blue, 'Journal club':green, 'Presentation':yellow,
+  "Area" SELECT('Timetable':green, 'Study':blue, 'Personal':orange),
+  "Type" SELECT('Class':blue, 'Clinic':green, 'Ward round':blue, 'OR':red, 'On call':purple,
+    'Shift':brown, 'Teaching':yellow, 'Exam':red, 'OSCE':purple, 'TBL':blue, 'Journal club':green, 'Presentation':yellow,
     'Meeting':pink, 'Appointment':orange, 'Social':green, 'Other':gray),
   "Location" RICH_TEXT, "Details" RICH_TEXT)
 
@@ -52,12 +53,13 @@ These IDs are not passwords, but keep your filled-in copy private.
 
 Give Claude your `index.html` and ask it to make an artifact that can use:
 
-- the Notion connector: `notion-query-data-sources`, `notion-create-pages`, `notion-update-page`, `notion-fetch` and `notion-update-data-source`
+- the Notion connector: `notion-query-data-sources`, `notion-create-pages`, `notion-update-page`, `notion-fetch`, `notion-update-data-source` and `notion-delete-pages` (for Undo and Remove)
 - saved data, for your settings and the candle timer
-- Claude, for "Tell me your day"
-- dictation, for the Speak button
+- Claude with images, for Tell me and for reading PDFs
+- the Google Drive connector with `read_file_content`, if you want to add Google Docs, Sheets or Drive links (optional)
+- dictation, for the microphone
 
-You don't need `demo.js` there. The planner makes each day's row the first time you log something.
+You don't need `demo.js` there. The microphone listens in Chrome and in the Claude desktop app. On a phone, use the microphone on your keyboard. The planner makes each day's row the first time you log something.
 
 ## 5. Make it yours
 
