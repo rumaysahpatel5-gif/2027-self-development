@@ -29,14 +29,14 @@ if (!window.claude) {
   }
 
   const todo = (text, area, day, done) => ({ "To-do": text, Area: area, Done: tick(done), "date:Do on:start": ago(-day), "date:Do on:is_datetime": 0, url: url() });
-  const event = (text, type, area, day, from, to, place = "") => ({ Event: text, Type: type, Area: area, Location: place, "date:When:start": at(day, from), "date:When:end": at(day, to), "date:When:is_datetime": 1, url: url() });
+  const event = (text, type, area, day, from, to, place = "", short = "") => ({ Event: text, "Calendar name": short, Type: type, Area: area, Location: place, "date:When:start": at(day, from), "date:When:end": at(day, to), "date:When:is_datetime": 1, url: url() });
   const topic = (text, category, progress, day) => ({ Topic: text, Category: category, Progress: progress, ...(day === undefined ? {} : { "date:Study on:start": ago(-day), "date:Study on:is_datetime": 0 }), url: url() });
   const wish = (text, area, done) => ({ Wish: text, Area: area, "Came true": tick(done), url: url() });
 
   const data = {
     DAYS: days,
     TODOS: [todo("Review heart failure notes", "Study", 0), todo("Book a dentist appointment", "Personal", 0), todo("Refill water bottle", "Personal", 0, true), todo("Finish the group assignment", "Study", 2), todo("Buy a birthday gift", "Personal", 4)],
-    EVENTS: [event("Clinic", "Clinic", "Timetable", 0, "09:00", "12:00", "Building B"), event("Small group teaching", "Teaching", "Timetable", 0, "13:30", "14:30", "Room 4"), event("Clinic", "Clinic", "Timetable", 1, "09:00", "12:00", "Building B"), event("Journal club", "Journal club", "Study", 2, "14:00", "15:30"), event("OSCE practice", "OSCE", "Study", 5, "10:00", "12:00"), event("Dinner with friends", "Social", "Personal", 6, "19:00", "21:00"), event("Block exam", "Exam", "Study", 16, "09:00", "12:00")],
+    EVENTS: [event("Clinic", "Clinic", "Timetable", 0, "09:00", "12:00", "Building B", "Clinic"), event("Small group teaching", "Teaching", "Timetable", 0, "13:30", "14:30", "Room 4", "SGT"), event("Clinic", "Clinic", "Timetable", 1, "09:00", "12:00", "Building B", "Clinic"), event("Journal club", "Journal club", "Study", 2, "14:00", "15:30", "Hall 1", "JC3"), event("OSCE practice", "OSCE", "Study", 5, "10:00", "12:00", "Skills lab", "OSCE"), event("Dinner with friends", "Social", "Personal", 6, "19:00", "21:00", "", "Dinner"), event("Block exam", "Exam", "Study", 16, "09:00", "12:00", "", "Exam")],
     TOPICS: [topic("Heart failure", "Concept files", "Studying", 1), topic("Asthma and COPD", "Concept files", "Confident"), topic("Cardiovascular exam", "OSCE", "Needs review", 3), topic("Breaking bad news", "OSCE", "To study")],
     WISHES: [wish("Read 12 books", "Books"), wish("Publish a paper", "Research"), wish("Learn to bake bread", "Fun", true), wish("Finish UWorld", "Study"), wish("Sleep before midnight", "Health"), wish("Save a little every month", "Money")],
   };
@@ -47,7 +47,7 @@ if (!window.claude) {
         return { payload: { results: data[input.data.view_url.slice(7).split("_")[0]], has_more: false } };
       }
       if (tool === "notion-create-pages") return { payload: { pages: input.pages.map(() => ({ url: url() })) } };
-      if (tool === "notion-fetch") return { payload: { text: '<data-source-state>\n{"schema":{"Category":{"options":[]}}}\n</data-source-state>' } };
+      if (tool === "notion-fetch") return { payload: { text: '<data-source-state>\n{"schema":{"Category":{"options":[]},"Calendar name":{"type":"text"}}}\n</data-source-state>' } };
       if (server === "Google Drive") return { payload: { text: "A sample timetable for the demo, with one clinic and one lecture." } };
       return { payload: {} };
     },
@@ -58,8 +58,8 @@ if (!window.claude) {
     async limits() { return {}; },
     async json() {
       return [
-        { kind: "event", title: "Clinic", date: ago(0), time: "09:00", end: "12:00", area: "Timetable", type: "Clinic", place: "Building B", repeat: { days: [0, 1, 2, 3, 4], until: ago(-21) } },
-        { kind: "event", title: "Lecture", date: ago(-1), time: "13:00", end: "14:00", area: "Timetable", type: "Class", place: "Hall 2" },
+        { kind: "event", title: "Internal medicine clinic", guess: "IM", date: ago(0), time: "09:00", end: "12:00", area: "Timetable", type: "Clinic", place: "Building B", repeat: { days: [0, 1, 2, 3, 4], until: ago(-21) } },
+        { kind: "event", title: "Lecture on heart failure", short: "HF", date: ago(-1), time: "13:00", end: "14:00", area: "Timetable", type: "Class", place: "Hall 2" },
         { kind: "todo", title: "Read one chapter", date: ago(0), area: "Study" },
       ];
     },

@@ -25,7 +25,7 @@ CREATE TABLE ("Event" TITLE, "When" DATE,
   "Type" SELECT('Class':blue, 'Clinic':green, 'Ward round':blue, 'OR':red, 'On call':purple,
     'Shift':brown, 'Teaching':yellow, 'Exam':red, 'OSCE':purple, 'TBL':blue, 'Journal club':green, 'Presentation':yellow,
     'Meeting':pink, 'Appointment':orange, 'Social':green, 'Other':gray),
-  "Location" RICH_TEXT, "Details" RICH_TEXT)
+  "Location" RICH_TEXT, "Details" RICH_TEXT, "Calendar name" RICH_TEXT)
 
 -- Study topics
 CREATE TABLE ("Topic" TITLE, "Category" SELECT('Concept files':blue, 'OSCE':purple),
