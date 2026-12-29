@@ -17,11 +17,14 @@ Press **Make it yours** in the planner to change the colours, your cat, your dai
 - **Heat map** shows the whole year of studying, like the one in Anki.
 - **Study candle** melts over the time you set, with optional Pomodoro breaks.
 - **Sky** shows a star for every day of the year. Each one lights up when you study or look after yourself, and your wishes for the year float above them.
-- **Calendar, to-dos and habits**, starting with prayers, sleep, water and exercise.
+- **One calendar for everything.** Events, to-dos and study topics with a date all show up on their own, each kind in its own colour. Tap a colour to hide or show it.
+- **Habits**, starting with prayers, sleep, water and exercise.
 - **Tell me** adds things for you. Press the microphone and say "Clinic every Sunday, 9 to 12, until March", and it goes on the right days. It also takes to-dos, study topics, wishes and what you studied. You can type instead, and undo everything with one tap.
 - **Schedules from a PDF or a link** are read and added to your calendar. If a schedule covers several groups, it asks which one is yours.
 - **My day** lists your classes, clinics or shifts by time. Tap one to see where it is and the details.
 - **Evening reminder** sends one gentle phone notification when the cat is still hungry.
+
+![The calendar with a colour for each kind of thing](screenshots/calendar.jpg)
 
 ![Tell me showing what it added to the calendar](screenshots/tell-me.jpg)
 

@@ -30,14 +30,14 @@ if (!window.claude) {
 
   const todo = (text, area, day, done) => ({ "To-do": text, Area: area, Done: tick(done), "date:Do on:start": ago(-day), "date:Do on:is_datetime": 0, url: url() });
   const event = (text, type, area, day, from, to, place = "") => ({ Event: text, Type: type, Area: area, Location: place, "date:When:start": at(day, from), "date:When:end": at(day, to), "date:When:is_datetime": 1, url: url() });
-  const topic = (text, category, progress) => ({ Topic: text, Category: category, Progress: progress, url: url() });
+  const topic = (text, category, progress, day) => ({ Topic: text, Category: category, Progress: progress, ...(day === undefined ? {} : { "date:Study on:start": ago(-day), "date:Study on:is_datetime": 0 }), url: url() });
   const wish = (text, area, done) => ({ Wish: text, Area: area, "Came true": tick(done), url: url() });
 
   const data = {
     DAYS: days,
-    TODOS: [todo("Review heart failure notes", "Study", 0), todo("Book a dentist appointment", "Personal", 0), todo("Refill water bottle", "Personal", 0, true), todo("Finish the group assignment", "Study", 2)],
+    TODOS: [todo("Review heart failure notes", "Study", 0), todo("Book a dentist appointment", "Personal", 0), todo("Refill water bottle", "Personal", 0, true), todo("Finish the group assignment", "Study", 2), todo("Buy a birthday gift", "Personal", 4)],
     EVENTS: [event("Clinic", "Clinic", "Timetable", 0, "09:00", "12:00", "Building B"), event("Small group teaching", "Teaching", "Timetable", 0, "13:30", "14:30", "Room 4"), event("Clinic", "Clinic", "Timetable", 1, "09:00", "12:00", "Building B"), event("Journal club", "Journal club", "Study", 2, "14:00", "15:30"), event("OSCE practice", "OSCE", "Study", 5, "10:00", "12:00"), event("Dinner with friends", "Social", "Personal", 6, "19:00", "21:00"), event("Block exam", "Exam", "Study", 16, "09:00", "12:00")],
-    TOPICS: [topic("Heart failure", "Concept files", "Studying"), topic("Asthma and COPD", "Concept files", "Confident"), topic("Cardiovascular exam", "OSCE", "Needs review"), topic("Breaking bad news", "OSCE", "To study")],
+    TOPICS: [topic("Heart failure", "Concept files", "Studying", 1), topic("Asthma and COPD", "Concept files", "Confident"), topic("Cardiovascular exam", "OSCE", "Needs review", 3), topic("Breaking bad news", "OSCE", "To study")],
     WISHES: [wish("Read 12 books", "Books"), wish("Publish a paper", "Research"), wish("Learn to bake bread", "Fun", true), wish("Finish UWorld", "Study"), wish("Sleep before midnight", "Health"), wish("Save a little every month", "Money")],
   };
 
