@@ -22,6 +22,7 @@ Press **Make it yours** in the planner to change the colours, your cat, your dai
 - **Tell me** adds things for you. Press the microphone and say "Clinic every Sunday, 9 to 12, until March", and it goes on the right days. Add "call it IM on the calendar" to pick its short name. It also takes to-dos, study topics, wishes and what you studied. You can type instead, and undo everything with one tap.
 - **Schedules from a PDF or a link** are read and added to your calendar. If a schedule covers several groups, it asks which one is yours.
 - **My day** lists your classes, clinics or shifts by time. Tap one to see where it is and the details.
+- **Keeps working when Notion doesn't answer.** Whatever you add or change is kept on your device and sent to Notion later, when it answers or when you press Refresh. A small label shows what is still waiting.
 - **Evening reminder** sends one gentle phone notification when the cat is still hungry.
 
 ![The calendar with a colour for each kind of thing](screenshots/calendar.jpg)
