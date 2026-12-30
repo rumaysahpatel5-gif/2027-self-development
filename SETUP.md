@@ -4,7 +4,7 @@ You need a Claude account that can create artifacts and a Notion account connect
 
 ## 1. Create the databases
 
-Ask Claude: "Create these five databases in my Notion", and paste this:
+Ask Claude: "Create these six databases in my Notion", and paste this:
 
 ```sql
 -- Daily tracker (one row per day)
@@ -37,6 +37,11 @@ CREATE TABLE ("Topic" TITLE, "Category" SELECT('Concept files':blue, 'OSCE':purp
 CREATE TABLE ("Wish" TITLE, "Area" SELECT('Study':pink, 'Research':purple, 'Faith':green,
     'Health':orange, 'Books':brown, 'Money':yellow, 'Growth':blue, 'Fun':red),
   "Came true" CHECKBOX, "Came true on" DATE, "First step" RICH_TEXT)
+
+-- Project deadlines
+CREATE TABLE ("What is due" TITLE, "Project" RICH_TEXT, "Deadline" DATE,
+  "Status" STATUS('Not started':red:to_do, 'In progress':yellow:in_progress, 'Done':green:complete),
+  "Details" RICH_TEXT, "Calendar name" RICH_TEXT, "Completed on" DATE)
 ```
 
 ## 2. Create one view for each
@@ -54,8 +59,8 @@ These IDs are not passwords, but keep your filled-in copy private.
 Give Claude your `index.html` and ask it to make an artifact that can use:
 
 - the Notion connector: `notion-query-data-sources`, `notion-create-pages`, `notion-update-page`, `notion-fetch`, `notion-update-data-source` and `notion-delete-pages` (for Undo and Remove)
-- saved data, for your settings and the candle timer
-- Claude with images, for Tell me and for reading PDFs
+- saved data, for your settings, the candle timer and your journal. Ask for the path `settings` to be readable and writable by the owner only, so nobody else can read your journal if you ever share the planner
+- Claude with images, for Tell me, reading PDFs and replies in the journal
 - the Google Drive connector with `read_file_content`, if you want to add Google Docs, Sheets or Drive links (optional)
 - dictation, for the microphone
 
@@ -74,6 +79,10 @@ Press **Make it yours** at the top of the planner. You can change:
 - which tabs show, the year, and the day your week starts
 
 When you add a habit, a counter or a topic list, the planner adds the matching column or option to your Notion. Removing one never deletes what you already saved. If you change the year, new days are added as you use them.
+
+## The journal
+
+It works without any setup. The help shown for hard moments points to [findahelpline.com](https://findahelpline.com), which lists free helplines by country. To show your own country's numbers, change `HELP` in `index.html`.
 
 ## For people who like code
 

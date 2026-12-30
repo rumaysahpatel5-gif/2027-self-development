@@ -18,6 +18,8 @@ Press **Make it yours** in the planner to change the colours, your cat, your dai
 - **Study candle** melts over the time you set, with optional Pomodoro breaks.
 - **Sky** shows a star for every day of the year. Each one lights up when you study or look after yourself, and your wishes for the year float above them.
 - **A calendar that stays tidy.** Events show under a short name you choose, such as JC3, in a colour for each kind. Tap one to read the full details. To-dos stay on their own list, because they move.
+- **Project deadlines** for your own projects. Tick one when it's done: it turns grey, then leaves the planner a week later.
+- **Journal** on the Sky page, for the days that feel heavy. Write or speak, then keep the page to yourself or talk it through with Claude, which listens and encourages you. It stays in the planner's private storage, not in Notion. Claude is an AI and doesn't replace a therapist, so a button for reaching a real person is always there.
 - **Habits**, starting with prayers, sleep, water and exercise.
 - **Tell me** adds things for you. Press the microphone and say "Clinic every Sunday, 9 to 12, until March", and it goes on the right days. Add "call it IM on the calendar" to pick its short name. It also takes to-dos, study topics, wishes and what you studied. You can type instead, and undo everything with one tap.
 - **Schedules from a PDF or a link** are read and added to your calendar. If a schedule covers several groups, it asks which one is yours.
@@ -30,6 +32,8 @@ Press **Make it yours** in the planner to change the colours, your cat, your dai
 ![Tell me showing what it added to the calendar](screenshots/tell-me.jpg)
 
 ![The sky of 2027, with one flower for each month](screenshots/sky.jpg)
+
+![The journal with moods and a page to write on](screenshots/journal.jpg)
 
 ![Study page with the candle timer and heat map](screenshots/study.jpg)
 

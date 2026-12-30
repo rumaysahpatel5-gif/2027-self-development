@@ -33,7 +33,10 @@ if (!window.claude) {
   const topic = (text, category, progress, day) => ({ Topic: text, Category: category, Progress: progress, ...(day === undefined ? {} : { "date:Study on:start": ago(-day), "date:Study on:is_datetime": 0 }), url: url() });
   const wish = (text, area, done) => ({ Wish: text, Area: area, "Came true": tick(done), url: url() });
 
+  const due = (text, project, day, short, done) => ({ "What is due": text, Project: project, "Calendar name": short, Status: done ? "Done" : "In progress", "date:Deadline:start": ago(-day), "date:Deadline:is_datetime": 0, ...(done ? { "date:Completed on:start": ago(1), "date:Completed on:is_datetime": 0 } : {}), url: url() });
+
   const data = {
+    PROJECTS: [due("Finish the home page", "Portfolio website", 4, "Home page"), due("Choose the photos", "Portfolio website", -1, "Photos", true), due("Send the first draft", "Short story", 9, "Draft")],
     DAYS: days,
     TODOS: [todo("Review heart failure notes", "Study", 0), todo("Book a dentist appointment", "Personal", 0), todo("Refill water bottle", "Personal", 0, true), todo("Finish the group assignment", "Study", 2), todo("Buy a birthday gift", "Personal", 4)],
     EVENTS: [event("Clinic", "Clinic", "Timetable", 0, "09:00", "12:00", "Building B", "Clinic"), event("Small group teaching", "Teaching", "Timetable", 0, "13:30", "14:30", "Room 4", "SGT"), event("Clinic", "Clinic", "Timetable", 1, "09:00", "12:00", "Building B", "Clinic"), event("Journal club", "Journal club", "Study", 2, "14:00", "15:30", "Hall 1", "JC3"), event("OSCE practice", "OSCE", "Study", 5, "10:00", "12:00", "Skills lab", "OSCE"), event("Dinner with friends", "Social", "Personal", 6, "19:00", "21:00", "", "Dinner"), event("Block exam", "Exam", "Study", 16, "09:00", "12:00", "", "Exam")],
