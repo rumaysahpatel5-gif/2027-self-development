@@ -1,0 +1,3 @@
+# Step notes stay on this machine: this repo is public
+stages/*/output/*
+!stages/*/output/.gitkeep
